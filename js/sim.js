@@ -615,7 +615,7 @@ function declareWar(att, def, force) {
   G.c[att].ai.lastWar = def;
   G.tension = clamp(G.tension + (COUNTRIES[def].major ? 0.1 : 0.05), 0, 1);
   rebuildRel();
-  log(`${COUNTRIES[att].n} declares war on ${COUNTRIES[def].n}!`, [att, def], 'world');
+  log(`${COUNTRIES[att].n} declares war on ${COUNTRIES[def].n}`, [att, def], 'world');
   if (att === 'GER' && def === 'SOV' && exists('FIN') && hasFlag('FIN', 'winterwar') && !isAtWar('FIN', 'SOV')) sendEvent('ev_continuation', 'FIN', 'GER');
   if (att === 'SOV' && def === 'FIN') G.c.FIN.flags.winterwar = 1;
   // defender's side: faction and guarantors join
@@ -729,7 +729,7 @@ function capitulate(c) {
   const held = {};
   for (let i = 0; i < G.st.length; i++) if (G.st[i].owner === c.tag) { const k = stCtl(i); if (isEnemy(c.tag, k)) held[k] = (held[k] || 0) + (M.states[i].def[10] || 0) + 1; }
   const main = Object.keys(held).sort((a, b) => held[b] - held[a])[0] || enemies[0];
-  log(`${COUNTRIES[c.tag].n} has capitulated!`, [c.tag, main], 'world');
+  log(`${COUNTRIES[c.tag].n} has capitulated`, [c.tag, main], 'world');
   c.capitulated = true;
   for (let i = 0; i < G.st.length; i++) {
     if (G.st[i].owner !== c.tag) continue;

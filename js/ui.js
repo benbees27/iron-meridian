@@ -131,7 +131,7 @@ function renderTop() {
   const ppd = (2 + (c.mods.pp || 0)) * (0.75 + 0.5 * c.stab);
   const st = (label, val, extra, tip) => `<div class="stat" data-tip="${esc(tip || label)}"><small>${label}</small><span>${val} ${extra || ''}</span></div>`;
   const spd = [1, 2, 3, 4, 5].map(n => `<button data-a="speed" data-s="${n}" class="${G.speed >= n ? 'on' : ''}" aria-label="Speed ${n}">${n}</button>`).join('');
-  $('#top').innerHTML = `<div class="nation">${flagOf(c.tag, '')}<b>${esc(cname(c.tag).toUpperCase())}</b></div>
+  $('#top').innerHTML = `<div class="nation">${flagOf(c.tag, '')}<b>${esc(cname(c.tag))}</b></div>
     ${st('Political power', Math.floor(c.pp), `<span class="pos">+${ppd.toFixed(2)}</span>`, 'Spent on laws, advisors, decisions and diplomacy.')}
     ${st('Stability', pct(c.stab), '', 'Below 50% stability factory output and political power suffer.')}
     ${st('War support', pct(c.ws), '', 'Unlocks higher conscription and economy laws.')}
@@ -575,8 +575,8 @@ function showStart() {
   $('#modal').innerHTML = `<div class="dialog start"><h1 class="brand">IRON MERIDIAN</h1><p class="tag">Grand strategy in Europe, 1936–1945. Choose a moment and a nation.</p>
     <div class="marks"><button class="mark ${S.year === 1936 ? 'on' : ''}" data-a="syear" data-y="1936"><b>1 January 1936</b><span>Rearmament. Three years to prepare, every crisis still ahead.</span></button>
     <button class="mark ${S.year === 1939 ? 'on' : ''}" data-a="syear" data-y="1939"><b>14 August 1939</b><span>The storm breaks. Austria and Czechoslovakia are gone, Poland is next.</span></button></div>
-    <h3 style="font:600 11px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Great powers</h3><div class="nations">${majors.map(nb).join('')}</div>
-    <h3 style="font:600 11px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:12px">Other nations</h3><div class="nations">${minors.map(nb).join('')}</div>
+    <h3 style="font:600 11px var(--f-ui);color:var(--muted)">Great powers</h3><div class="nations">${majors.map(nb).join('')}</div>
+    <h3 style="font:600 11px var(--f-ui);color:var(--muted);margin-top:12px">Other nations</h3><div class="nations">${minors.map(nb).join('')}</div>
     <div class="pitch">${flagOf(S.tag)} <b>${cname(S.tag)}</b> — ${PITCH[S.tag] || 'A smaller power in a dangerous decade. Stay out of the way of the giants, or pick the winning side.'}</div>
     <div class="split"><button class="btn primary" data-a="sgo" style="padding:8px 18px;font-size:15px">Start as ${cname(S.tag)}</button>${anySave ? '<button class="btn" data-a="open" data-p="menu" data-start="1">Load a saved game</button>' : ''}</div></div>`;
 }
